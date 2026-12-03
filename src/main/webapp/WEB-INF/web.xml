@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" version="4.0">
+  <display-name>AIRecruitmentSystem</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>index.xhtml</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+    <welcome-file>default.xhtml</welcome-file>
+  </welcome-file-list>
+
+<servlet>
+    <servlet-name>Register</servlet-name>
+    <servlet-class>authentication.Register</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>Register</servlet-name>
+    <url-pattern>/Register</url-pattern>
+</servlet-mapping>
+
+
+
+<servlet>
+    <servlet-name>Login</servlet-name>
+    <servlet-class>authentication.Login</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>Login</servlet-name>
+    <url-pattern>/Login</url-pattern>
+</servlet-mapping>
+
+
+
+<servlet>
+    <servlet-name>CandidateDashboard</servlet-name>
+    <servlet-class>candidate.CandidateDashboard</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>CandidateDashboard</servlet-name>
+    <url-pattern>/CandidateDashboardData</url-pattern>
+</servlet-mapping>
+
+
+
+<servlet>
+    <servlet-name>CandidateProfile</servlet-name>
+    <servlet-class>candidate.CandidateProfile</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>CandidateProfile</servlet-name>
+    <url-pattern>/CandidateProfile</url-pattern>
+</servlet-mapping>
+
+
+
+<servlet>
+    <servlet-name>ViewJobs</servlet-name>
+    <servlet-class>jobs.ViewJobs</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>ViewJobs</servlet-name>
+    <url-pattern>/ViewJobs</url-pattern>
+</servlet-mapping>
+
+
+
+<servlet>
+    <servlet-name>ViewApplications</servlet-name>
+    <servlet-class>applications.ViewApplications</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>ViewApplications</servlet-name>
+    <url-pattern>/ViewApplications</url-pattern>
+</servlet-mapping>
+
+
+
+<servlet>
+    <servlet-name>InterviewResult</servlet-name>
+    <servlet-class>interview.InterviewResult</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>InterviewResult</servlet-name>
+    <url-pattern>/InterviewResult</url-pattern>
+</servlet-mapping>
+
+
+
+
+<servlet>
+    <servlet-name>Notifications</servlet-name>
+    <servlet-class>notifications.Notifications</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>Notifications</servlet-name>
+    <url-pattern>/Notifications</url-pattern>
+</servlet-mapping>
+
+  
+  
+
+<servlet>
+    <servlet-name>AddJob</servlet-name>
+    <servlet-class>jobs.AddJob</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AddJob</servlet-name>
+    <url-pattern>/AddJob</url-pattern>
+</servlet-mapping>
+
+
+
+<servlet>
+    <servlet-name>HRApplications</servlet-name>
+    <servlet-class>applications.HRApplications</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>HRApplications</servlet-name>
+    <url-pattern>/HRApplications</url-pattern>
+</servlet-mapping>
+
+
+<servlet>
+    <servlet-name>HRInterviews</servlet-name>
+    <servlet-class>interview.HRInterviews</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>HRInterviews</servlet-name>
+    <url-pattern>/HRInterviews</url-pattern>
+</servlet-mapping>
+
+
+<servlet>
+    <servlet-name>HROffers</servlet-name>
+    <servlet-class>offers.HROffers</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>HROffers</servlet-name>
+    <url-pattern>/HROffers</url-pattern>
+</servlet-mapping>
+
+
+<servlet>
+    <servlet-name>CandidateOffers</servlet-name>
+    <servlet-class>offers.CandidateOffers</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>CandidateOffers</servlet-name>
+    <url-pattern>/CandidateOffers</url-pattern>
+</servlet-mapping>
+
+
+
+<servlet>
+    <servlet-name>RecruitmentReports</servlet-name>
+    <servlet-class>reports.RecruitmentReports</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>RecruitmentReports</servlet-name>
+    <url-pattern>/RecruitmentReports</url-pattern>
+</servlet-mapping>
+
+
+
+<servlet>
+    <servlet-name>HRProfile</servlet-name>
+    <servlet-class>hr.HRProfile</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>HRProfile</servlet-name>
+    <url-pattern>/HRProfile</url-pattern>
+</servlet-mapping>
+
+
+<servlet>
+    <servlet-name>HRNotifications</servlet-name>
+    <servlet-class>notifications.HRNotifications</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>HRNotifications</servlet-name>
+    <url-pattern>/HRNotifications</url-pattern>
+</servlet-mapping>
+
+
+
+<servlet>
+    <servlet-name>UpdateJob</servlet-name>
+    <servlet-class>jobs.UpdateJob</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>UpdateJob</servlet-name>
+    <url-pattern>/UpdateJob</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>DeleteJob</servlet-name>
+    <servlet-class>jobs.DeleteJob</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>DeleteJob</servlet-name>
+    <url-pattern>/DeleteJob</url-pattern>
+</servlet-mapping>
+
+
+<servlet>
+    <servlet-name>Logout</servlet-name>
+    <servlet-class>authentication.Logout</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>Logout</servlet-name>
+    <url-pattern>/Logout</url-pattern>
+</servlet-mapping>
+
+
+
+<servlet>
+    <servlet-name>HRDashboardData</servlet-name>
+    <servlet-class>hr.HRDashboardData</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>HRDashboardData</servlet-name>
+    <url-pattern>/HRDashboardData</url-pattern>
+</servlet-mapping>
+
+
+
+<servlet>
+    <servlet-name>ResumeScreening</servlet-name>
+    <servlet-class>resume.ResumeScreening</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>ResumeScreening</servlet-name>
+    <url-pattern>/ResumeScreening</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>AIResumeScreening</servlet-name>
+    <servlet-class>resume.AIResumeScreening</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>AIResumeScreening</servlet-name>
+    <url-pattern>/AIResumeScreening</url-pattern>
+</servlet-mapping>
+
+</web-app>

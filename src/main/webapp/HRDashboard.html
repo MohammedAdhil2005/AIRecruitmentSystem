@@ -1,0 +1,2650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR Dashboard | AI Recruitment</title>
+
+<style>
+:root {
+    --bg: #101310;
+    --surface: #171c18;
+    --surface-light: #202820;
+    --primary: #9DF700;
+    --primary-dark: #003500;
+    --white: #F4F4ED;
+    --muted: #B8BDB8;
+    --border: rgba(225,240,225,.13);
+    --danger: #ff7777;
+    --sidebar-width: 260px;
+    --sidebar-small: 82px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 85% 5%, rgba(157,247,0,.055), transparent 35%),
+        var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =====================================
+   APPLICATION LAYOUT
+===================================== */
+
+.app-shell {
+    min-height: 100vh;
+}
+
+.main {
+    min-height: 100vh;
+    margin-left: var(--sidebar-width);
+    padding: 0 42px 50px;
+    transition: margin-left .3s ease;
+}
+
+.app-shell.sidebar-collapsed .main {
+    margin-left: var(--sidebar-small);
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #171c18, #101310);
+    border-right: 1px solid var(--border);
+    padding: 22px 15px;
+    overflow: hidden;
+    transition: width .3s ease, transform .3s ease;
+}
+
+.sidebar-brand {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 20px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.brand-mark {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: var(--primary-dark);
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.brand-name {
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    line-height: 1.5;
+    overflow: hidden;
+}
+
+.brand-name small {
+    display: block;
+    color: var(--primary);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.sidebar-menu {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-top: 14px;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: #394539;
+    border-radius: 10px;
+}
+
+.menu-heading {
+    color: #818b81;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    padding: 22px 12px 9px;
+    white-space: nowrap;
+}
+
+.nav-link {
+    min-height: 47px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 11px 13px;
+    margin: 4px 0;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.nav-icon {
+    width: 22px;
+    min-width: 22px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary);
+    background: linear-gradient(90deg, rgba(157,247,0,.15), rgba(157,247,0,.035));
+    border-color: rgba(157,247,0,.16);
+    box-shadow: inset 3px 0 var(--primary);
+}
+
+.nav-link.logout {
+    color: var(--danger);
+    margin-top: 12px;
+}
+
+.nav-link.logout:hover {
+    background: rgba(255,119,119,.08);
+    border-color: rgba(255,119,119,.2);
+    box-shadow: inset 3px 0 var(--danger);
+}
+
+.sidebar-footer {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+/* COLLAPSED SIDEBAR */
+
+.app-shell.sidebar-collapsed .sidebar {
+    width: var(--sidebar-small);
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.app-shell.sidebar-collapsed .brand-name,
+.app-shell.sidebar-collapsed .menu-heading,
+.app-shell.sidebar-collapsed .nav-text {
+    display: none;
+}
+
+.app-shell.sidebar-collapsed .sidebar-brand {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.app-shell.sidebar-collapsed .nav-link {
+    justify-content: center;
+    padding: 12px 5px;
+}
+
+.app-shell.sidebar-collapsed .nav-icon {
+    font-size: 20px;
+}
+
+/* =====================================
+   TOP NAVIGATION
+===================================== */
+
+.topbar {
+    min-height: 91px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(16,19,16,.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.menu-toggle {
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 21px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.menu-toggle:hover {
+    background: rgba(157,247,0,.12);
+    border-color: rgba(157,247,0,.35);
+}
+
+.topbar-title small {
+    display: block;
+    color: var(--primary);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.topbar-title h2 {
+    color: var(--white);
+    font-size: 22px;
+    letter-spacing: -.5px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.profile-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(157,247,0,.13);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.profile-details {
+    min-width: 0;
+}
+
+.profile-details strong {
+    display: block;
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--white);
+    font-size: 12px;
+}
+
+.profile-details small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+/* =====================================
+   DASHBOARD HOME
+===================================== */
+
+.dashboard-content {
+    max-width: 1250px;
+    margin: 0 auto;
+    animation: pageLoad .6s ease;
+}
+
+@keyframes pageLoad {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* WELCOME */
+
+.welcome {
+    position: relative;
+    min-height: 245px;
+    padding: 43px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(157,247,0,.2);
+    border-left: 4px solid var(--primary);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 88% 45%, rgba(157,247,0,.13), transparent 24%),
+        linear-gradient(115deg, #202820, #17251a 60%, #172c19);
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+}
+
+.welcome::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 35px solid rgba(157,247,0,.07);
+    border-radius: 50%;
+    right: -55px;
+    top: -95px;
+}
+
+.welcome-label {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+    margin-bottom: 17px;
+}
+
+.welcome h1 {
+    position: relative;
+    z-index: 1;
+    color: var(--white);
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.3;
+    margin-bottom: 13px;
+}
+
+.welcome h1 span {
+    color: var(--primary);
+}
+
+.welcome p {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* SECTION HEADINGS */
+
+.content-section {
+    margin-top: 48px;
+    scroll-margin-top: 110px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading small {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    color: var(--white);
+    font-size: 22px;
+    margin-top: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.stat-card {
+    position: relative;
+    min-height: 150px;
+    padding: 25px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #202820, #171c18);
+    transition: .3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(157,247,0,.3);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    top: -35px;
+    right: -25px;
+    border: 1px solid rgba(157,247,0,.12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 13px rgba(157,247,0,.025);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.stat-top p {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.stat-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: var(--primary);
+    background: rgba(157,247,0,.1);
+    font-size: 18px;
+}
+
+.stat-card h2 {
+    color: var(--primary);
+    font-size: 34px;
+    letter-spacing: -1px;
+}
+
+.stat-card:nth-child(2) .stat-icon {
+    color: #53d6a0;
+    background: rgba(83,214,160,.1);
+}
+
+.stat-card:nth-child(3) .stat-icon {
+    color: #78baff;
+    background: rgba(120,186,255,.1);
+}
+
+/* =====================================
+   VERTICAL RECRUITMENT WORKSPACE
+===================================== */
+
+.workspace-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.workspace-row {
+    width: 100%;
+    min-height: 91px;
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    padding: 17px 22px;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(100deg, #202820, #171c18);
+    cursor: pointer;
+    transition: .28s ease;
+}
+
+.workspace-row:hover {
+    transform: translateX(5px);
+    border-color: rgba(157,247,0,.35);
+    background: linear-gradient(100deg, #263326, #192019);
+}
+
+.workspace-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(157,247,0,.15);
+    border-radius: 13px;
+    background: rgba(157,247,0,.1);
+    color: var(--primary);
+    font-size: 21px;
+}
+
+.workspace-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.workspace-info h3 {
+    color: var(--white);
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.workspace-info p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.workspace-arrow {
+    color: var(--primary);
+    font-size: 23px;
+    transition: .25s;
+}
+
+.workspace-row:hover .workspace-arrow {
+    transform: translateX(5px);
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    margin-top: 48px;
+    padding: 22px 5px 10px;
+    border-top: 1px solid var(--border);
+    color: #858e85;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =====================================
+   SIDEBAR MOBILE BACKDROP
+===================================== */
+
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(0,0,0,.65);
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.sidebar-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =====================================
+   SECTION POPUP
+===================================== */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+    background: rgba(0,0,0,.82);
+    backdrop-filter: blur(9px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s ease;
+}
+
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.popup {
+    width: 100%;
+    max-width: 1100px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid rgba(157,247,0,.17);
+    border-radius: 19px;
+    background: linear-gradient(145deg, #1b211c, #171c18);
+    box-shadow: 0 25px 70px rgba(0,0,0,.6);
+    transform: translateY(25px) scale(.97);
+    transition: .35s ease;
+}
+
+.overlay.show .popup {
+    transform: translateY(0) scale(1);
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.popup-header h2 {
+    color: var(--primary);
+    font-size: 22px;
+}
+
+.close-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: var(--surface-light);
+    color: var(--primary);
+    font-size: 23px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.close-btn:hover {
+    background: var(--primary);
+    color: var(--primary-dark);
+    transform: rotate(90deg);
+}
+
+.back-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    margin-bottom: 20px;
+    background: var(--primary);
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background: var(--white);
+}
+
+.popup-content {
+    min-height: 220px;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+}
+
+.popup-content h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.popup-content p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    margin-top: 15px;
+    padding: 35px 20px;
+    border: 1px solid rgba(225,240,225,.08);
+    border-radius: 12px;
+    background: var(--surface-light);
+    text-align: center;
+}
+
+.empty-icon {
+    margin-bottom: 15px;
+    font-size: 40px;
+}
+
+.empty-state h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--muted);
+}
+
+/* =====================================
+   EDIT JOB FORM
+===================================== */
+
+.edit-job-form {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+}
+
+.edit-job-form h2 {
+    color: var(--primary);
+    font-size: 22px;
+    margin-bottom: 23px;
+}
+
+.edit-job-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.edit-job-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-job-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.edit-job-field label {
+    color: var(--white);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.edit-job-field input,
+.edit-job-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: var(--bg);
+    color: var(--white);
+    font-size: 13px;
+}
+
+.edit-job-field input:focus,
+.edit-job-field textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(157,247,0,.1);
+}
+
+.edit-job-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.edit-job-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.edit-job-actions button {
+    min-width: 120px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.edit-job-update {
+    background: var(--primary);
+    color: var(--primary-dark);
+}
+
+.edit-job-cancel {
+    background: var(--surface-light);
+    color: var(--white);
+    border: 1px solid var(--border) !important;
+}
+
+/* =====================================
+   TOAST
+===================================== */
+
+.success-toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+    width: 350px;
+    max-width: calc(100% - 40px);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    border: 1px solid rgba(157,247,0,.15);
+    border-left: 4px solid var(--primary);
+    border-radius: 13px;
+    background: rgba(23,28,24,.97);
+    box-shadow: 0 8px 30px rgba(0,0,0,.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px);
+    transition: .4s ease;
+}
+
+.success-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.toast-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(157,247,0,.13);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.toast-content h3 {
+    color: var(--primary);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.toast-content p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.success-toast.error {
+    border-left-color: #dc3545;
+}
+
+.success-toast.error .toast-icon {
+    background: rgba(220,53,69,.15);
+    color: var(--danger);
+}
+
+/* DELETE MODAL */
+
+.delete-job-modal {
+    background: var(--surface) !important;
+    border: 1px solid var(--border);
+}
+
+.delete-job-modal h2 {
+    color: var(--white) !important;
+}
+
+.delete-job-modal p {
+    color: var(--muted) !important;
+}
+
+.delete-job-icon {
+    background: rgba(220,53,69,.15) !important;
+    color: var(--danger) !important;
+}
+
+.delete-cancel-btn {
+    background: var(--surface-light) !important;
+    color: var(--white) !important;
+}
+
+.delete-confirm-btn {
+    background: var(--primary) !important;
+    color: var(--primary-dark) !important;
+}
+
+/* SCROLLBARS */
+
+body::-webkit-scrollbar,
+.popup::-webkit-scrollbar {
+    width: 7px;
+}
+
+body::-webkit-scrollbar-thumb,
+.popup::-webkit-scrollbar-thumb {
+    background: #394539;
+    border-radius: 10px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media(max-width: 950px) {
+    .main {
+        padding-left: 27px;
+        padding-right: 27px;
+    }
+
+    .welcome {
+        padding: 35px;
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 270px;
+        transform: translateX(-100%);
+        box-shadow: 15px 0 40px rgba(0,0,0,.4);
+    }
+
+    .app-shell.mobile-sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .app-shell.sidebar-collapsed .sidebar {
+        width: 270px;
+    }
+
+    .app-shell.sidebar-collapsed .brand-name,
+    .app-shell.sidebar-collapsed .menu-heading,
+    .app-shell.sidebar-collapsed .nav-text {
+        display: block;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-brand {
+        justify-content: flex-start;
+    }
+
+    .app-shell.sidebar-collapsed .nav-link {
+        justify-content: flex-start;
+        padding: 11px 13px;
+    }
+
+    .main,
+    .app-shell.sidebar-collapsed .main {
+        margin-left: 0;
+        padding: 0 17px 35px;
+    }
+
+    .topbar {
+        min-height: 78px;
+        margin-bottom: 22px;
+    }
+
+    .topbar-title h2 {
+        font-size: 18px;
+    }
+
+    .topbar-title small {
+        font-size: 8px;
+    }
+
+    .topbar-left {
+        gap: 11px;
+    }
+
+    .menu-toggle {
+        width: 39px;
+        height: 39px;
+    }
+
+    .profile {
+        padding: 7px;
+        gap: 7px;
+    }
+
+    .profile-avatar {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+    }
+
+    .profile-details strong {
+        max-width: 95px;
+        font-size: 10px;
+    }
+
+    .profile-details small {
+        font-size: 9px;
+    }
+
+    .welcome {
+        min-height: 210px;
+        padding: 28px 23px;
+        border-radius: 15px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .welcome p {
+        font-size: 12px;
+    }
+
+    .content-section {
+        margin-top: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        min-height: 125px;
+        padding: 20px;
+    }
+
+    .stat-top {
+        margin-bottom: 14px;
+    }
+
+    .stat-card h2 {
+        font-size: 30px;
+    }
+
+    .workspace-row {
+        min-height: 85px;
+        padding: 14px;
+        gap: 13px;
+    }
+
+    .workspace-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        font-size: 19px;
+    }
+
+    .workspace-info h3 {
+        font-size: 13px;
+    }
+
+    .workspace-info p {
+        font-size: 10px;
+    }
+
+    .workspace-arrow {
+        font-size: 19px;
+    }
+
+    .overlay {
+        padding: 10px;
+    }
+
+    .popup {
+        max-height: 94vh;
+        padding: 17px;
+    }
+
+    .popup-content {
+        padding: 15px;
+    }
+
+    .popup-header h2 {
+        font-size: 18px;
+    }
+
+    .edit-job-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-job-field.full-width {
+        grid-column: auto;
+    }
+
+    .edit-job-actions {
+        flex-direction: column;
+    }
+
+    .success-toast {
+        right: 12px;
+        bottom: 12px;
+        max-width: calc(100% - 24px);
+    }
+}
+
+@media(max-width: 390px) {
+    .topbar-title h2 {
+        font-size: 16px;
+    }
+
+    .profile-details {
+        display: none;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .workspace-info p {
+        font-size: 9px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-shell" id="appShell">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-mark">AI</div>
+            <div class="brand-name">
+                AI RECRUITMENT
+                <small>HR WORKSPACE</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <div class="menu-heading">Main Menu</div>
+
+            <a href="#" class="nav-link active"
+               data-section="dashboard"
+               onclick="showDashboard(event)">
+                <span class="nav-icon">⌂</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <div class="menu-heading">Job Management</div>
+
+            <a href="#" class="nav-link" data-section="postjob"
+               onclick="openSection('postjob', event)">
+                <span class="nav-icon">✚</span>
+                <span class="nav-text">Post a Job</span>
+            </a>
+
+            <a href="#" class="nav-link" data-section="jobs"
+               onclick="openSection('jobs', event)">
+                <span class="nav-icon">▣</span>
+                <span class="nav-text">Manage Jobs</span>
+            </a>
+
+            <div class="menu-heading">Recruitment</div>
+
+            <a href="#" class="nav-link" data-section="applications"
+               onclick="openSection('applications', event)">
+                <span class="nav-icon">▤</span>
+                <span class="nav-text">Applications</span>
+            </a>
+
+            <a href="#" class="nav-link" data-section="interviews"
+               onclick="openSection('interviews', event)">
+                <span class="nav-icon">◷</span>
+                <span class="nav-text">Interviews</span>
+            </a>
+
+            <a href="#" class="nav-link" data-section="offers"
+               onclick="openSection('offers', event)">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Offer Management</span>
+            </a>
+
+            <a href="#" class="nav-link" data-section="reports"
+               onclick="openSection('reports', event)">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Reports & Analytics</span>
+            </a>
+
+            <div class="menu-heading">My Account</div>
+
+            <a href="#" class="nav-link" data-section="profile"
+               onclick="openSection('profile', event)">
+                <span class="nav-icon">◉</span>
+                <span class="nav-text">Company Profile</span>
+            </a>
+
+            <a href="#" class="nav-link" data-section="notifications"
+               onclick="openSection('notifications', event)">
+                <span class="nav-icon">♢</span>
+                <span class="nav-text">Notifications</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="Logout" class="nav-link logout">
+                <span class="nav-icon">⇥</span>
+                <span class="nav-text">Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"
+         onclick="closeSidebar()"></div>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main" id="mainContent">
+
+        <!-- TOP NAVIGATION -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button" class="menu-toggle"
+                        id="menuToggle" onclick="toggleSidebar()"
+                        aria-label="Toggle sidebar">
+                    ☰
+                </button>
+
+                <div class="topbar-title">
+                    <small>AI RECRUITMENT / WORKSPACE</small>
+                    <h2>HR Dashboard</h2>
+                </div>
+
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-avatar">HR</div>
+
+                <div class="profile-details">
+                    <strong id="hrName">Welcome</strong>
+                    <small>Human Resources</small>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD HOME -->
+
+        <div class="dashboard-content" id="dashboard">
+
+            <!-- WELCOME -->
+
+            <section class="welcome">
+
+                <div class="welcome-label">
+                    YOUR RECRUITMENT WORKSPACE
+                </div>
+
+                <h1>
+                    Welcome to Your <span>HR Dashboard!</span>
+                </h1>
+
+                <p>
+                    Manage job vacancies, review candidate applications,
+                    schedule interviews and simplify your recruitment
+                    process from one place.
+                </p>
+
+            </section>
+
+            <!-- RECRUITMENT OVERVIEW -->
+
+            <section class="content-section" id="overview">
+
+                <div class="section-heading">
+                    <small>Dashboard Overview</small>
+                    <h2>Recruitment Overview</h2>
+                    <p>
+                        A quick look at your current recruitment activities.
+                    </p>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <p>Posted Jobs</p>
+                            <div class="stat-icon">▣</div>
+                        </div>
+                        <h2 id="postedJobs">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <p>Total Applications</p>
+                            <div class="stat-icon">▤</div>
+                        </div>
+                        <h2 id="totalApplications">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <p>Upcoming Interviews</p>
+                            <div class="stat-icon">◷</div>
+                        </div>
+                        <h2 id="upcomingInterviews">0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- VERTICAL RECRUITMENT WORKSPACE -->
+
+            <section class="content-section" id="workspace">
+
+                <div class="section-heading">
+                    <small>Manage Your Activities</small>
+                    <h2>Recruitment Workspace</h2>
+                    <p>
+                        Select a recruitment activity below to continue.
+                        Scroll down to explore all available sections.
+                    </p>
+                </div>
+
+                <div class="workspace-list">
+
+                    <button type="button" class="workspace-row"
+                            onclick="openSection('postjob')">
+                        <div class="workspace-icon">✚</div>
+                        <div class="workspace-info">
+                            <h3>Post a Job</h3>
+                            <p>Create and publish new job vacancies for candidates.</p>
+                        </div>
+                        <div class="workspace-arrow">→</div>
+                    </button>
+
+                    <button type="button" class="workspace-row"
+                            onclick="openSection('jobs')">
+                        <div class="workspace-icon">▣</div>
+                        <div class="workspace-info">
+                            <h3>Manage Jobs</h3>
+                            <p>View, update and manage your posted job vacancies.</p>
+                        </div>
+                        <div class="workspace-arrow">→</div>
+                    </button>
+
+                    <button type="button" class="workspace-row"
+                            onclick="openSection('applications')">
+                        <div class="workspace-icon">▤</div>
+                        <div class="workspace-info">
+                            <h3>Applications</h3>
+                            <p>Review candidate applications and check their details.</p>
+                        </div>
+                        <div class="workspace-arrow">→</div>
+                    </button>
+
+                    <button type="button" class="workspace-row"
+                            onclick="openSection('interviews')">
+                        <div class="workspace-icon">◷</div>
+                        <div class="workspace-info">
+                            <h3>Interviews</h3>
+                            <p>Schedule interviews and manage candidate interview updates.</p>
+                        </div>
+                        <div class="workspace-arrow">→</div>
+                    </button>
+
+                    <button type="button" class="workspace-row"
+                            onclick="openSection('offers')">
+                        <div class="workspace-icon">📄</div>
+                        <div class="workspace-info">
+                            <h3>Offer Management</h3>
+                            <p>Create job offers for selected candidates and manage offer details.</p>
+                        </div>
+                        <div class="workspace-arrow">→</div>
+                    </button>
+
+                    <button type="button" class="workspace-row"
+                            onclick="openSection('reports')">
+                        <div class="workspace-icon">📊</div>
+                        <div class="workspace-info">
+                            <h3>Reports & Analytics</h3>
+                            <p>Track recruitment statistics and hiring performance.</p>
+                        </div>
+                        <div class="workspace-arrow">→</div>
+                    </button>
+
+                    <button type="button" class="workspace-row"
+                            onclick="openSection('profile')">
+                        <div class="workspace-icon">◉</div>
+                        <div class="workspace-info">
+                            <h3>Company Profile</h3>
+                            <p>View your company information and HR account details.</p>
+                        </div>
+                        <div class="workspace-arrow">→</div>
+                    </button>
+
+                    <button type="button" class="workspace-row"
+                            onclick="openSection('notifications')">
+                        <div class="workspace-icon">♢</div>
+                        <div class="workspace-info">
+                            <h3>Notifications</h3>
+                            <p>Stay updated about candidate applications and recruitment activities.</p>
+                        </div>
+                        <div class="workspace-arrow">→</div>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                AI Recruitment Management System · HR Workspace
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- SECTION POPUP -->
+
+<div class="overlay" id="sectionOverlay" onclick="closeOutside(event)">
+
+    <div class="popup">
+
+        <div class="popup-header">
+            <h2 id="popupTitle">Manage Jobs</h2>
+
+            <button type="button" class="close-btn"
+                    onclick="closeSection()">
+                &times;
+            </button>
+        </div>
+
+        <button type="button" class="back-btn"
+                onclick="closeSection()">
+            ← Back to Dashboard
+        </button>
+
+        <div class="popup-content" id="popupContent"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =====================================
+   SIDEBAR OPEN / CLOSE
+===================================== */
+
+function toggleSidebar() {
+
+    const appShell = document.getElementById("appShell");
+
+    if (window.innerWidth <= 700) {
+
+        appShell.classList.toggle("mobile-sidebar-open");
+
+    } else {
+
+        appShell.classList.toggle("sidebar-collapsed");
+
+    }
+
+}
+
+function closeSidebar() {
+
+    document.getElementById("appShell")
+        .classList.remove("mobile-sidebar-open");
+
+}
+
+function updateActiveNav(sectionName) {
+
+    document.querySelectorAll(".nav-link[data-section]")
+        .forEach(link => {
+            link.classList.remove("active");
+        });
+
+    const activeLink = document.querySelector(
+        '.nav-link[data-section="' + sectionName + '"]'
+    );
+
+    if (activeLink) {
+        activeLink.classList.add("active");
+    }
+
+}
+
+/* Close mobile sidebar when screen becomes desktop */
+
+window.addEventListener("resize", function() {
+
+    if (window.innerWidth > 700) {
+        closeSidebar();
+    }
+
+});
+
+
+/* =====================================
+   SECTION CONTENT
+===================================== */
+
+const sections = {
+
+    postjob: {
+        title: "Post a Job",
+        icon: "✚",
+        heading: "Create a New Job Vacancy",
+        description: "Publish a new job opportunity and invite candidates to apply."
+    },
+
+    jobs: {
+        title: "Manage Jobs",
+        icon: "💼",
+        heading: "Your Posted Jobs",
+        description: "View and manage the job vacancies posted by your company."
+    },
+
+    applications: {
+        title: "Candidate Applications",
+        icon: "📄",
+        heading: "Manage Applications",
+        description: "Review applications submitted by candidates for your job vacancies."
+    },
+
+    interviews: {
+        title: "Interview Management",
+        icon: "📅",
+        heading: "Your Interview Schedule",
+        description: "Manage upcoming interviews and candidate selection activities."
+    },
+
+    offers: {
+        title: "Offer Management",
+        icon: "📄",
+        heading: "Manage Candidate Offers",
+        description: "Create and manage job offers for selected candidates."
+    },
+
+    reports: {
+        title: "Recruitment Reports & Analytics",
+        icon: "📊",
+        heading: "Recruitment Reports & Analytics",
+        description: "Monitor your recruitment performance and hiring activities."
+    },
+
+    profile: {
+        title: "Company Profile",
+        icon: "🏢",
+        heading: "Your Company Information",
+        description: "View your HR account and registered company details."
+    },
+
+    notifications: {
+        title: "Notifications",
+        icon: "🔔",
+        heading: "Your Notifications",
+        description: "Stay informed about applications, interviews and recruitment activities."
+    }
+
+};
+
+
+/* =====================================
+   OPEN SECTION
+===================================== */
+
+function openSection(sectionName, event, applicationId = null) {
+
+    if (event) {
+        event.preventDefault();
+    }
+
+    const section = sections[sectionName];
+
+    if (!section) {
+        return;
+    }
+
+    updateActiveNav(sectionName);
+    closeSidebar();
+
+    document.getElementById("popupTitle").textContent =
+        section.title;
+
+    document.getElementById("popupContent").innerHTML = `
+        <h3>${section.heading}</h3>
+        <p>${section.description}</p>
+        <div class="empty-state">
+            <div class="empty-icon">${section.icon}</div>
+            <h3>Loading...</h3>
+            <p>Please wait while we fetch your details.</p>
+        </div>
+    `;
+
+    const popupContent = document.getElementById("popupContent");
+
+    let url = "";
+
+    switch (sectionName) {
+
+        case "postjob":
+            url = "AddJob";
+            break;
+
+        case "jobs":
+            url = "ViewJobs";
+            break;
+
+        case "applications":
+            url = "HRApplications";
+            break;
+
+        case "interviews":
+            url = applicationId
+                ? "HRInterviews?application_id=" + encodeURIComponent(applicationId)
+                : "HRInterviews";
+            break;
+
+        case "offers":
+            url = "HROffers";
+            break;
+
+        case "reports":
+            url = "RecruitmentReports";
+            break;
+
+        case "profile":
+            url = "HRProfile";
+            break;
+
+        case "notifications":
+            url = "HRNotifications";
+            break;
+
+    }
+
+    fetch(url)
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("Unable to load " + section.title);
+        }
+
+        return response.text();
+
+    })
+    .then(data => {
+
+        popupContent.innerHTML = data;
+
+    })
+    .catch(error => {
+
+        popupContent.innerHTML =
+            "<p>Unable to load " + section.title +
+            ". Please try again.</p>";
+
+        console.error(error);
+
+    });
+
+    document.getElementById("sectionOverlay")
+        .classList.add("show");
+
+}
+
+
+/* OPEN INTERVIEW SCHEDULING FOR A SPECIFIC CANDIDATE */
+
+function scheduleInterviewForCandidate(applicationId) {
+
+    openSection("interviews", null, applicationId);
+
+}
+
+
+/* =====================================
+   SUBMIT JOB FORM
+===================================== */
+
+function submitJob(event) {
+
+    event.preventDefault();
+
+    const form = event.target;
+    const formData = new FormData(form);
+    const params = new URLSearchParams();
+
+    formData.forEach((value, key) => {
+        params.append(key, value);
+    });
+
+    document.getElementById("popupContent").innerHTML =
+        "<p>Posting your job...</p>";
+
+    fetch("AddJob", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: params.toString()
+    })
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("popupContent").innerHTML = data;
+    })
+    .catch(error => {
+
+        document.getElementById("popupContent").innerHTML =
+            "<p>Unable to post job. Please try again.</p>";
+
+        console.log(error);
+
+    });
+
+}
+
+
+/* =====================================
+   SUBMIT INTERVIEW FORM
+===================================== */
+
+function submitInterview(event) {
+
+    event.preventDefault();
+
+    const form = event.target;
+    const formData = new FormData(form);
+    const params = new URLSearchParams();
+
+    formData.forEach((value, key) => {
+        params.append(key, value);
+    });
+
+    document.getElementById("popupContent").innerHTML =
+        "<p>Scheduling interview...</p>";
+
+    fetch("HRInterviews", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: params.toString()
+    })
+    .then(response => response.text())
+    .then(data => {
+
+        document.getElementById("popupContent").innerHTML = data;
+
+        if (data.includes("Interview Scheduled Successfully!")) {
+
+            setTimeout(() => {
+
+                fetch("HRInterviews")
+                .then(response => response.text())
+                .then(updatedData => {
+                    document.getElementById("popupContent").innerHTML =
+                        updatedData;
+                });
+
+            }, 1500);
+
+        }
+
+    })
+    .catch(error => {
+
+        document.getElementById("popupContent").innerHTML =
+            "<p>Unable to schedule interview. Please try again.</p>";
+
+        console.log(error);
+
+    });
+
+}
+
+
+/* =====================================
+   SUBMIT INTERVIEW RESULT
+===================================== */
+
+function submitInterviewResult(event) {
+
+    event.preventDefault();
+
+    const form = event.target;
+    const formData = new FormData(form);
+
+    fetch("HRInterviews", {
+        method: "POST",
+        body: new URLSearchParams(formData)
+    })
+    .then(response => response.text())
+    .then(data => {
+
+        document.getElementById("popupContent").innerHTML = data;
+
+    })
+    .catch(error => {
+
+        console.error("Interview Result Error:", error);
+
+        document.getElementById("popupContent").innerHTML =
+            "<p>Unable to update interview result. Please try again.</p>";
+
+    });
+
+}
+
+
+/* =====================================
+   SUBMIT JOB OFFER
+===================================== */
+
+function submitOffer(event) {
+
+    event.preventDefault();
+
+    const form = event.target;
+    const formData = new FormData(form);
+
+    document.getElementById("popupContent").innerHTML =
+        "<p>Creating job offer...</p>";
+
+    fetch("HROffers", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams(formData).toString()
+    })
+    .then(response => response.text())
+    .then(data => {
+
+        document.getElementById("popupContent").innerHTML = data;
+
+        if (data.includes("Offer Created Successfully!")) {
+
+            setTimeout(() => {
+
+                fetch("HROffers")
+                .then(response => response.text())
+                .then(updatedData => {
+
+                    document.getElementById("popupContent").innerHTML =
+                        updatedData;
+
+                });
+
+            }, 1800);
+
+        }
+
+    })
+    .catch(error => {
+
+        console.error("Offer Creation Error:", error);
+
+        document.getElementById("popupContent").innerHTML =
+            "<p>Unable to create offer. Please try again.</p>";
+
+    });
+
+}
+
+
+/* =====================================
+   MANAGE JOBS - SEARCH, FILTER AND SORT
+===================================== */
+
+function filterJobs() {
+
+    let search = document.getElementById("jobSearch").value.toLowerCase().trim();
+
+    let status = document.getElementById("statusFilter").value;
+
+    let type = document.getElementById("typeFilter").value;
+
+    let sort = document.getElementById("sortFilter").value;
+
+    let tbody = document.getElementById("jobTableBody");
+
+    if (!tbody) {
+        return;
+    }
+
+    let rows = Array.from(tbody.querySelectorAll(".job-row"));
+
+    rows.forEach(function(row) {
+
+        let title = row.dataset.title;
+        let rowStatus = row.dataset.status;
+        let rowType = row.dataset.type;
+
+        let searchMatch = title.includes(search);
+
+        let statusMatch =
+            status === "all" || rowStatus === status;
+
+        let typeMatch =
+            type === "all" || rowType === type;
+
+        row.style.display =
+            searchMatch && statusMatch && typeMatch ? "" : "none";
+
+    });
+
+    rows.sort(function(a, b) {
+
+        if (sort === "newest") {
+            return b.dataset.date.localeCompare(a.dataset.date);
+        }
+
+        if (sort === "oldest") {
+            return a.dataset.date.localeCompare(b.dataset.date);
+        }
+
+        if (sort === "az") {
+            return a.dataset.title.localeCompare(b.dataset.title);
+        }
+
+        if (sort === "za") {
+            return b.dataset.title.localeCompare(a.dataset.title);
+        }
+
+        return 0;
+
+    });
+
+    rows.forEach(function(row) {
+        tbody.appendChild(row);
+    });
+
+    let visible = rows.filter(function(row) {
+        return row.style.display !== "none";
+    }).length;
+
+    let countElement = document.getElementById("jobCount");
+
+    if (countElement) {
+        countElement.innerText = "Showing " + visible + " job(s)";
+    }
+
+}
+
+
+/* =====================================
+   CLOSE POPUP
+===================================== */
+
+function closeSection() {
+
+    document.getElementById("sectionOverlay")
+        .classList.remove("show");
+
+    updateActiveNav("dashboard");
+
+}
+
+
+/* CLOSE WHEN CLICKING BACKGROUND */
+
+function closeOutside(event) {
+
+    if (event.target.id === "sectionOverlay") {
+        closeSection();
+    }
+
+}
+
+
+/* BACK TO DASHBOARD */
+
+function showDashboard(event) {
+
+    if (event) {
+        event.preventDefault();
+    }
+
+    closeSection();
+    closeSidebar();
+    updateActiveNav("dashboard");
+
+}
+
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeSection();
+        closeSidebar();
+
+    }
+
+});
+
+
+/* =====================================
+   ESCAPE HTML VALUES
+===================================== */
+
+function escapeJobHtml(value) {
+
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+}
+
+
+/* =====================================
+   EDIT JOB
+===================================== */
+
+function editJob(button) {
+
+    const job = button.dataset;
+
+    document.getElementById("popupContent").innerHTML = `
+
+        <div class="edit-job-form">
+
+            <h2>✏️ Edit Job Details</h2>
+
+            <form id="editJobForm" onsubmit="saveJob(event)">
+
+                <input type="hidden" name="job_id"
+                    value="${escapeJobHtml(job.jobId)}">
+
+                <div class="edit-job-grid">
+
+                    <div class="edit-job-field">
+                        <label>Job Title</label>
+                        <input type="text" name="job_title"
+                            value="${escapeJobHtml(job.title)}" required>
+                    </div>
+
+                    <div class="edit-job-field">
+                        <label>Job Location</label>
+                        <input type="text" name="job_location"
+                            value="${escapeJobHtml(job.location)}" required>
+                    </div>
+
+                    <div class="edit-job-field full-width">
+                        <label>Job Description</label>
+                        <textarea name="job_description" required>${escapeJobHtml(job.description)}</textarea>
+                    </div>
+
+                    <div class="edit-job-field">
+                        <label>Required Qualification</label>
+                        <input type="text" name="required_qualification"
+                            value="${escapeJobHtml(job.qualification)}" required>
+                    </div>
+
+                    <div class="edit-job-field">
+                        <label>Experience Required</label>
+                        <input type="text" name="experience_required"
+                            value="${escapeJobHtml(job.experience)}" required>
+                    </div>
+
+                    <div class="edit-job-field">
+                        <label>Salary Range</label>
+                        <input type="text" name="salary_range"
+                            value="${escapeJobHtml(job.salary)}">
+                    </div>
+
+                    <div class="edit-job-field">
+                        <label>Job Type</label>
+                        <input type="text" name="job_type"
+                            value="${escapeJobHtml(job.type)}" required>
+                    </div>
+
+                    <div class="edit-job-field">
+                        <label>Job Status</label>
+                        <input type="text" name="job_status"
+                            value="${escapeJobHtml(job.status)}" required>
+                    </div>
+
+                </div>
+
+                <div class="edit-job-actions">
+
+                    <button type="submit" class="edit-job-update">
+                        Update Job
+                    </button>
+
+                    <button type="button"
+                        class="edit-job-cancel"
+                        onclick="openSection('jobs')">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    `;
+
+}
+
+
+/* =====================================
+   DASHBOARD TOAST
+===================================== */
+
+function showDashboardToast(title, message, isError = false) {
+
+    const oldToast = document.querySelector(".success-toast");
+
+    if (oldToast) {
+        oldToast.remove();
+    }
+
+    const toast = document.createElement("div");
+
+    toast.className = "success-toast";
+
+    if (isError) {
+        toast.classList.add("error");
+    }
+
+    const icon = document.createElement("div");
+    icon.className = "toast-icon";
+    icon.textContent = isError ? "!" : "✓";
+
+    const content = document.createElement("div");
+    content.className = "toast-content";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const description = document.createElement("p");
+    description.textContent = message;
+
+    content.appendChild(heading);
+    content.appendChild(description);
+
+    toast.appendChild(icon);
+    toast.appendChild(content);
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add("show");
+    }, 100);
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+        setTimeout(() => {
+            toast.remove();
+        }, 400);
+
+    }, 4500);
+
+}
+
+
+/* =====================================
+   SAVE UPDATED JOB
+===================================== */
+
+function saveJob(event) {
+
+    event.preventDefault();
+
+    const form = document.getElementById("editJobForm");
+    const formData = new FormData(form);
+
+    fetch("UpdateJob", {
+        method: "POST",
+        body: new URLSearchParams(formData)
+    })
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("Server error while updating the job.");
+        }
+
+        return response.text();
+
+    })
+    .then(message => {
+
+        if (/job\s+updated\s+successfully/i.test(message)) {
+
+            showDashboardToast(
+                "Job Updated Successfully!",
+                "Your job details have been updated successfully."
+            );
+
+            openSection("jobs");
+
+        } else {
+
+            showDashboardToast(
+                "Update Failed!",
+                message || "Unable to update the job. Please try again.",
+                true
+            );
+
+        }
+
+    })
+    .catch(error => {
+
+        console.log(error);
+
+        showDashboardToast(
+            "Something Went Wrong!",
+            "Unable to update the job. Please try again.",
+            true
+        );
+
+    });
+
+}
+
+
+/* =====================================
+   DELETE JOB - CUSTOM CONFIRMATION
+===================================== */
+
+function deleteJob(jobId) {
+
+    if (document.getElementById("deleteJobOverlay")) {
+        return;
+    }
+
+    if (!document.getElementById("deleteJobPopupStyles")) {
+
+        const style = document.createElement("style");
+
+        style.id = "deleteJobPopupStyles";
+
+        style.textContent = `
+
+            .delete-job-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,.65);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 10000;
+                animation: deleteFadeIn .25s ease;
+                padding: 20px;
+            }
+
+            .delete-job-modal {
+                width: 100%;
+                max-width: 420px;
+                background: #171c18;
+                border-radius: 16px;
+                padding: 30px;
+                text-align: center;
+                box-shadow: 0 15px 45px rgba(0,0,0,.25);
+                animation: deleteSlideUp .3s ease;
+                font-family: Arial, sans-serif;
+                border: 1px solid rgba(225,240,225,.15);
+            }
+
+            .delete-job-icon {
+                width: 65px;
+                height: 65px;
+                border-radius: 50%;
+                background: rgba(220,53,69,.15);
+                color: #ff7777;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 30px;
+                margin: 0 auto 18px;
+            }
+
+            .delete-job-modal h2 {
+                color: #F4F4ED;
+                font-size: 22px;
+                margin: 0 0 12px;
+            }
+
+            .delete-job-modal p {
+                color: #B8BDB8;
+                font-size: 14px;
+                line-height: 1.6;
+                margin-bottom: 25px;
+            }
+
+            .delete-job-actions {
+                display: flex;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .delete-job-actions button {
+                padding: 11px 20px;
+                border-radius: 8px;
+                border: none;
+                font-size: 13px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: .2s;
+            }
+
+            .delete-cancel-btn {
+                background: #202820;
+                color: #F4F4ED;
+            }
+
+            .delete-confirm-btn {
+                background: #9DF700;
+                color: #003500;
+            }
+
+            .delete-confirm-btn:disabled {
+                opacity: .6;
+                cursor: not-allowed;
+            }
+
+            @keyframes deleteFadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+
+            @keyframes deleteSlideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(25px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+        `;
+
+        document.head.appendChild(style);
+
+    }
+
+    const overlay = document.createElement("div");
+
+    overlay.id = "deleteJobOverlay";
+    overlay.className = "delete-job-overlay";
+
+    overlay.innerHTML = `
+
+        <div class="delete-job-modal">
+
+            <div class="delete-job-icon">
+                &#9888;
+            </div>
+
+            <h2>Delete Job?</h2>
+
+            <p>
+                Are you sure you want to delete this job?
+                This action cannot be undone.
+            </p>
+
+            <div class="delete-job-actions">
+
+                <button type="button"
+                    class="delete-cancel-btn">
+                    Cancel
+                </button>
+
+                <button type="button"
+                    class="delete-confirm-btn">
+                    Yes, Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+    document.body.appendChild(overlay);
+
+    const cancelButton =
+        overlay.querySelector(".delete-cancel-btn");
+
+    const confirmButton =
+        overlay.querySelector(".delete-confirm-btn");
+
+    cancelButton.addEventListener("click", function() {
+        overlay.remove();
+    });
+
+    overlay.addEventListener("click", function(event) {
+
+        if (event.target === overlay) {
+            overlay.remove();
+        }
+
+    });
+
+    confirmButton.addEventListener("click", function() {
+
+        confirmButton.disabled = true;
+        confirmButton.textContent = "Deleting...";
+
+        cancelButton.disabled = true;
+
+        fetch("DeleteJob", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+
+            body: "job_id=" + encodeURIComponent(jobId)
+
+        })
+
+        .then(async response => {
+
+            const message = await response.text();
+
+            if (!response.ok) {
+                throw new Error(message || "Unable to delete the job.");
+            }
+
+            return message;
+
+        })
+
+        .then(message => {
+
+            if (/job\s+deleted\s+successfully/i.test(message)) {
+
+                overlay.remove();
+
+                showDashboardToast(
+                    "Job Deleted Successfully!",
+                    "The selected job has been deleted successfully."
+                );
+
+                openSection("jobs");
+
+            } else {
+
+                throw new Error(message || "Unable to delete the job.");
+
+            }
+
+        })
+
+        .catch(error => {
+
+            console.log(error);
+
+            overlay.remove();
+
+            showDashboardToast(
+                "Delete Failed!",
+                error.message || "Unable to delete the job. Please try again.",
+                true
+            );
+
+        });
+
+    });
+
+}
+
+
+/* =====================================
+   LOAD HR DASHBOARD DATA
+===================================== */
+
+function loadHRDashboardData() {
+
+    fetch("HRDashboardData")
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("Unable to load dashboard data");
+        }
+
+        return response.json();
+
+    })
+    .then(data => {
+
+        document.getElementById("hrName").textContent =
+            data.hrName;
+
+        document.getElementById("postedJobs").textContent =
+            data.postedJobs;
+
+        document.getElementById("totalApplications").textContent =
+            data.totalApplications;
+
+        document.getElementById("upcomingInterviews").textContent =
+            data.upcomingInterviews;
+
+    })
+    .catch(error => {
+
+        console.error("HR Dashboard Error:", error);
+
+    });
+
+}
+
+
+/* =====================================
+   RESUME PREVIEW AND AI SCREENING
+===================================== */
+
+function openResume(resumeId) {
+
+    let previewUrl = 'ResumeScreening?resume_id=' + resumeId;
+
+    document.getElementById('resumeFrame').src = previewUrl;
+
+    document.getElementById('downloadResume').href =
+        previewUrl + '&download=true';
+
+    document.getElementById('resumeModal').style.display = 'flex';
+
+}
+
+
+function openAIScreening(resumeId, jobId) {
+
+    window.open(
+        'AIResumeScreening?resume_id=' + resumeId +
+        '&job_id=' + jobId,
+        '_blank'
+    );
+
+}
+
+
+function closeResume() {
+
+    document.getElementById('resumeModal').style.display = 'none';
+
+    document.getElementById('resumeFrame').src = '';
+
+}
+
+
+/* =====================================
+   LOAD DASHBOARD WHEN PAGE OPENS
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    loadHRDashboardData();
+
+});
+
+</script>
+
+</body>
+</html>

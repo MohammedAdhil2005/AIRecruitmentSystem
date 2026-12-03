@@ -1,0 +1,1608 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Recruit — The Future of Hiring</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #101310;
+    --surface: #171c18;
+    --surface-light: #202820;
+
+    --green: #9DF700;
+    --green-bright: #9DF700;
+    --dark-green: #003500;
+
+    --white: #F4F4ED;
+    --muted: #B8BDB8;
+    --border: rgba(225,240,225,.13);
+
+    --button-hover: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+::selection {
+    background: var(--green);
+    color: #101310;
+}
+
+/* BACKGROUND */
+
+.ambient {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .10;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.ambient.one {
+    background: #1cbb71;
+    top: -200px;
+    left: -200px;
+}
+
+.ambient.two {
+    background: #7b9c65;
+    right: -250px;
+    top: 550px;
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .035;
+    z-index: 20;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 16px 5%;
+    background: rgba(16,19,16,.82);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: 1450px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    margin-right: 8px;
+    border-radius: 9px;
+    background: var(--green);
+    color: #102117;
+    font-size: 19px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    color: #b6bdb5;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.nav-login {
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-cta {
+    background: var(--green);
+    color: #142419;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.nav-cta:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(165,230,181,.15);
+}
+
+.menu-toggle {
+    display: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: white;
+    border-radius: 9px;
+    padding: 9px 12px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 690px;
+    max-width: 1600px;
+    margin: auto;
+    padding: 95px 8% 80px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 55px;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border: 1px solid rgba(165,230,181,.12);
+    border-radius: 50%;
+    right: -200px;
+    bottom: -230px;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: heroEnter 1s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--green);
+    border: 1px solid rgba(165,230,181,.23);
+    background: rgba(165,230,181,.06);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 28px;
+}
+
+.eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green-bright);
+    box-shadow: 0 0 12px var(--green-bright);
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(48px,6.5vw,88px);
+    line-height: .99;
+    letter-spacing: -5px;
+    font-weight: 800;
+    margin-bottom: 27px;
+}
+
+.hero h1 span {
+    color: var(--green);
+    display: block;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.hero-description {
+    max-width: 510px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 23px;
+    border-radius: 30px;
+    background: var(--green);
+    color: #142419;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .35s;
+}
+
+.primary-btn:hover {
+    background: white;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(165,230,181,.15);
+}
+
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 15px 19px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.secondary-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+/* HERO VISUAL */
+
+.hero-visual {
+    position: relative;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: heroEnter 1.2s .15s both;
+}
+
+.visual-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: rgba(57,171,103,.12);
+    filter: blur(65px);
+}
+
+.dashboard-preview {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    padding: 22px;
+    background: linear-gradient(145deg,#242d25,#151b16);
+    border: 1px solid rgba(194,225,195,.2);
+    border-radius: 22px;
+    box-shadow: 0 35px 90px rgba(0,0,0,.5);
+    transform: rotate(-3deg);
+    animation: float 6s ease-in-out infinite;
+}
+
+.preview-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.preview-title {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.preview-label {
+    color: var(--green);
+    background: rgba(165,230,181,.1);
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 9px;
+}
+
+.preview-summary {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.summary-box {
+    background: rgba(255,255,255,.035);
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 13px;
+}
+
+.summary-box small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 9px;
+}
+
+.summary-box strong {
+    font-family: 'Manrope',sans-serif;
+    font-size: 25px;
+    color: var(--green);
+}
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 20px 0 13px;
+}
+
+.preview-heading span:last-child {
+    color: var(--green);
+    font-size: 10px;
+}
+
+.candidate-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 11px;
+    background: rgba(255,255,255,.035);
+    margin-top: 9px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: #304d38;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.candidate-info {
+    flex: 1;
+}
+
+.candidate-info strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.candidate-info small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.match {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.floating-note {
+    position: absolute;
+    right: -15px;
+    bottom: 35px;
+    background: #d8f1db;
+    color: #163a25;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 11px;
+    font-weight: 800;
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    animation: float 5s 1s ease-in-out infinite;
+}
+
+/* MARQUEE */
+
+.marquee {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: #141a15;
+    padding: 19px 0;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+}
+
+.marquee span {
+    color: #89948a;
+    font-family: 'Manrope',sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 0 35px;
+    white-space: nowrap;
+}
+
+.marquee b {
+    color: var(--green);
+    padding-right: 35px;
+}
+
+/* SECTION COMMON */
+
+.section {
+    padding: 110px 8%;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.section-heading {
+    max-width: 690px;
+    margin-bottom: 55px;
+}
+
+.section-kicker {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope',sans-serif;
+    font-size: clamp(34px,4.5vw,56px);
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 span {
+    color: var(--green);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* FEATURES */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 17px;
+}
+
+.feature-card {
+    position: relative;
+    min-height: 265px;
+    padding: 30px;
+    background: linear-gradient(145deg,#1b231c,#151a16);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    overflow: hidden;
+    transition: .45s cubic-bezier(.2,.7,.2,1);
+}
+
+.feature-card::after {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    right: -90px;
+    bottom: -100px;
+    background: rgba(165,230,181,.08);
+    transition: .5s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(165,230,181,.45);
+    background: linear-gradient(145deg,#222d23,#171e18);
+}
+
+.feature-card:hover::after {
+    transform: scale(2);
+}
+
+.feature-number {
+    color: #657268;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 800;
+    margin-bottom: 26px;
+}
+
+.feature-icon {
+    width: 47px;
+    height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: rgba(165,230,181,.1);
+    color: var(--green);
+    font-size: 21px;
+    margin-bottom: 22px;
+    transition: .35s;
+}
+
+.feature-card:hover .feature-icon {
+    transform: rotate(-8deg) scale(1.1);
+    background: var(--green);
+    color: #142419;
+}
+
+.feature-card h3 {
+    font-family: 'Manrope',sans-serif;
+    font-size: 17px;
+    margin-bottom: 11px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+    max-width: 310px;
+}
+
+/* ABOUT */
+
+.about-section {
+    padding: 85px 8%;
+    background: #171e18;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.about-inner {
+    max-width: 1350px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-copy h2 {
+    font-family: 'Manrope',sans-serif;
+    font-size: clamp(35px,4.5vw,55px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin: 18px 0;
+}
+
+.about-copy h2 span {
+    color: var(--green);
+}
+
+.about-copy p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+.about-link {
+    display: inline-flex;
+    gap: 15px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 800;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--green);
+    transition: .3s;
+}
+
+.about-link:hover {
+    gap: 24px;
+}
+
+.process-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.process-item {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    padding: 20px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.process-item:hover {
+    border-color: rgba(165,230,181,.4);
+    transform: translateX(7px);
+}
+
+.process-number {
+    color: var(--green);
+    font-family: 'Manrope',sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.process-item strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.process-item small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* CTA */
+
+.cta-section {
+    padding: 110px 8%;
+}
+
+.cta-panel {
+    max-width: 1350px;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    padding: 75px 45px;
+    text-align: center;
+    border-radius: 22px;
+    background: linear-gradient(125deg,#244a30,#163522,#101f17);
+    border: 1px solid rgba(165,230,181,.25);
+}
+
+.cta-panel::before,
+.cta-panel::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(165,230,181,.18);
+    border-radius: 50%;
+}
+
+.cta-panel::before {
+    left: -180px;
+    top: -190px;
+}
+
+.cta-panel::after {
+    right: -180px;
+    bottom: -190px;
+}
+
+.cta-panel h2 {
+    position: relative;
+    z-index: 1;
+    font-family: 'Manrope',sans-serif;
+    font-size: clamp(32px,4.5vw,55px);
+    letter-spacing: -2px;
+    margin-bottom: 17px;
+}
+
+.cta-panel p {
+    position: relative;
+    z-index: 1;
+    color: #c0d1c1;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 520px;
+    margin: 0 auto 27px;
+}
+
+.cta-panel a {
+    position: relative;
+    z-index: 1;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    background: #0c100d;
+    padding: 65px 8% 22px;
+}
+
+.footer-inner {
+    max-width: 1350px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 45px;
+    flex-wrap: wrap;
+    padding-bottom: 50px;
+}
+
+.footer-about {
+    max-width: 370px;
+}
+
+.footer-about p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 17px;
+}
+
+.footer-column h3 {
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.footer-column a {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 14px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--green);
+    transform: translateX(4px);
+}
+
+.footer-bottom {
+    max-width: 1350px;
+    margin: auto;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #758078;
+    font-size: 11px;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.feature-card:nth-child(2) { transition-delay: .08s; }
+.feature-card:nth-child(3) { transition-delay: .16s; }
+.feature-card:nth-child(4) { transition-delay: .05s; }
+.feature-card:nth-child(5) { transition-delay: .13s; }
+.feature-card:nth-child(6) { transition-delay: .21s; }
+
+/* ANIMATIONS */
+
+@keyframes heroEnter {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-13px) rotate(-1deg); }
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+        gap: 25px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .about-inner {
+        gap: 40px;
+    }
+}
+
+@media(max-width:760px) {
+    header {
+        padding: 14px 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 0;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        padding: 13px 5px;
+    }
+
+    .nav-actions {
+        padding-top: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 75px 7% 65px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        min-height: 390px;
+    }
+
+    .dashboard-preview {
+        max-width: 440px;
+    }
+
+    .floating-note {
+        right: 0;
+    }
+
+    .section {
+        padding: 80px 7%;
+    }
+
+    .about-section {
+        padding: 80px 7%;
+    }
+
+    .about-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-section {
+        padding: 75px 5%;
+    }
+
+    footer {
+        padding: 55px 7% 22px;
+    }
+}
+
+@media(max-width:480px) {
+    .logo {
+        font-size: 22px;
+    }
+
+    .hero {
+        padding-top: 60px;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+    }
+
+    .hero-visual {
+        min-height: 340px;
+    }
+
+    .dashboard-preview {
+        padding: 15px;
+    }
+
+    .floating-note {
+        right: -5px;
+        bottom: 10px;
+        font-size: 9px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        min-height: 240px;
+    }
+
+    .section-heading h2 {
+        letter-spacing: -1.5px;
+    }
+
+    .cta-panel {
+        padding: 55px 22px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* =====================================
+   AI RECRUIT - UPDATED GREEN THEME
+===================================== */
+
+/* Primary Buttons */
+
+.nav-cta,
+.primary-btn {
+    background: #9DF700;
+    color: #003500;
+    font-weight: 800;
+    border: 1px solid #9DF700;
+}
+
+.nav-cta:hover,
+.primary-btn:hover {
+    background: #ffffff;
+    color: #003500;
+    border-color: #ffffff;
+}
+
+/* Logo */
+
+.logo-mark {
+    background: #9DF700;
+    color: #003500;
+}
+
+/* Secondary Buttons */
+
+.secondary-btn {
+    color: #F4F4ED;
+    border-color: rgba(225,240,225,.2);
+}
+
+.secondary-btn:hover {
+    color: #9DF700;
+    border-color: #9DF700;
+}
+
+/* Navigation */
+
+nav a:hover,
+.nav-login:hover {
+    color: #9DF700;
+}
+
+/* Highlight Text */
+
+.logo span,
+.hero h1 span,
+.section-heading h2 span,
+.about-copy h2 span {
+    color: #9DF700;
+}
+
+/* Icons */
+
+.feature-icon {
+    background: rgba(157,247,0,.10);
+    color: #9DF700;
+}
+
+.feature-card:hover .feature-icon {
+    background: #9DF700;
+    color: #003500;
+}
+
+/* Dashboard Preview */
+
+.preview-label {
+    color: #9DF700;
+    background: rgba(157,247,0,.10);
+}
+
+.summary-box strong,
+.preview-heading span:last-child,
+.match {
+    color: #9DF700;
+}
+
+/* Small Highlights */
+
+.eyebrow,
+.section-kicker,
+.about-link,
+.process-number {
+    color: #9DF700;
+}
+
+.eyebrow {
+    border-color: rgba(157,247,0,.25);
+    background: rgba(157,247,0,.06);
+}
+
+/* Floating Note */
+
+.floating-note {
+    background: #9DF700;
+    color: #003500;
+}
+
+/* Marquee */
+
+.marquee b {
+    color: #9DF700;
+}
+
+/* Card Hover */
+
+.feature-card:hover {
+    border-color: rgba(157,247,0,.4);
+}
+
+/* Process Hover */
+
+.process-item:hover {
+    border-color: rgba(157,247,0,.4);
+}
+
+/* CTA Section */
+
+.cta-panel {
+    border-color: rgba(157,247,0,.25);
+}
+
+/* Ambient Background */
+
+.ambient.one {
+    background: #9DF700;
+}
+
+.ambient.two {
+    background: #003500;
+}
+
+/* Selection */
+
+::selection {
+    background: #9DF700;
+    color: #003500;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+<div class="noise"></div>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="navbar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-mark">A</span>AI<span>Recruit.</span>
+        </a>
+
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="#features">Platform</a>
+            <a href="#about">Our Process</a>
+            <a href="login.html">Login</a>
+
+            <div class="nav-actions">
+                <a href="login.html" class="nav-login">Sign In</a>
+                <a href="register.html" class="nav-cta">Get Started ↗</a>
+            </div>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            THE NEXT GENERATION OF RECRUITMENT
+        </div>
+
+        <h1>
+            Find Talent.<br>
+            <span>Shape Futures.</span>
+        </h1>
+
+        <p class="hero-description">
+            A smarter way to connect exceptional people with
+            meaningful opportunities. Discover talent, simplify
+            hiring and move your recruitment journey forward.
+        </p>
+
+        <div class="hero-actions">
+            <a href="login.html" class="primary-btn">
+                Explore Opportunities <span>↗</span>
+            </a>
+
+            <a href="register.html" class="secondary-btn">
+                Join the Platform <span>→</span>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="visual-glow"></div>
+
+        <div class="dashboard-preview">
+
+            <div class="preview-top">
+                <span class="preview-title">Recruitment Overview</span>
+                <span class="preview-label">LIVE PREVIEW</span>
+            </div>
+
+            <div class="preview-summary">
+
+                <div class="summary-box">
+                    <small>Talent Discovery</small>
+                    <strong>01</strong>
+                </div>
+
+                <div class="summary-box">
+                    <small>Smart Screening</small>
+                    <strong>02</strong>
+                </div>
+
+            </div>
+
+            <div class="preview-heading">
+                <span>Candidate Pipeline</span>
+                <span>VIEW PROCESS ↗</span>
+            </div>
+
+            <div class="candidate-row">
+                <div class="avatar">JD</div>
+                <div class="candidate-info">
+                    <strong>Talent Discovery</strong>
+                    <small>Find the right candidates</small>
+                </div>
+                <span class="match">01</span>
+            </div>
+
+            <div class="candidate-row">
+                <div class="avatar">AI</div>
+                <div class="candidate-info">
+                    <strong>Resume Screening</strong>
+                    <small>Intelligent resume analysis</small>
+                </div>
+                <span class="match">02</span>
+            </div>
+
+            <div class="candidate-row">
+                <div class="avatar">HR</div>
+                <div class="candidate-info">
+                    <strong>Interview Management</strong>
+                    <small>Organized hiring workflow</small>
+                </div>
+                <span class="match">03</span>
+            </div>
+
+        </div>
+
+        <div class="floating-note">
+            ✦ Smarter hiring starts here
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MOVING TEXT -->
+
+<div class="marquee">
+    <div class="marquee-track">
+        <span>DISCOVER TALENT <b>✳</b></span>
+        <span>SMARTER SCREENING <b>✳</b></span>
+        <span>BETTER OPPORTUNITIES <b>✳</b></span>
+        <span>SIMPLIFIED HIRING <b>✳</b></span>
+        <span>DISCOVER TALENT <b>✳</b></span>
+        <span>SMARTER SCREENING <b>✳</b></span>
+        <span>BETTER OPPORTUNITIES <b>✳</b></span>
+        <span>SIMPLIFIED HIRING <b>✳</b></span>
+    </div>
+</div>
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+
+    <div class="section-heading reveal">
+
+        <div class="section-kicker">01 / The Platform</div>
+
+        <h2>
+            Everything hiring needs.<br>
+            <span>All in one place.</span>
+        </h2>
+
+        <p>
+            From discovering opportunities to managing the final
+            selection, bring every important recruitment activity
+            together in one intelligent platform.
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card reveal">
+            <div class="feature-number">01 / DISCOVER</div>
+            <div class="feature-icon">✳</div>
+            <h3>Smart Job Matching</h3>
+            <p>
+                Connect candidates with relevant opportunities
+                based on their skills, qualifications and experience.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-number">02 / ANALYZE</div>
+            <div class="feature-icon">▤</div>
+            <h3>AI Resume Screening</h3>
+            <p>
+                Analyze candidate resumes and identify relevant
+                skills against job requirements.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-number">03 / CONNECT</div>
+            <div class="feature-icon">◷</div>
+            <h3>Interview Management</h3>
+            <p>
+                Schedule interviews, manage interview stages
+                and communicate candidate results.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-number">04 / ORGANIZE</div>
+            <div class="feature-icon">♙</div>
+            <h3>Candidate Management</h3>
+            <p>
+                Manage candidate profiles, applications,
+                qualifications and professional details.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-number">05 / MEASURE</div>
+            <div class="feature-icon">▥</div>
+            <h3>Recruitment Reports</h3>
+            <p>
+                Monitor applications, recruitment progress
+                and hiring activities through reports.
+            </p>
+        </div>
+
+        <div class="feature-card reveal">
+            <div class="feature-number">06 / INFORM</div>
+            <div class="feature-icon">♢</div>
+            <h3>Instant Notifications</h3>
+            <p>
+                Keep candidates and HR informed about
+                applications, interviews and recruitment updates.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT / PROCESS -->
+
+<section class="about-section" id="about">
+
+    <div class="about-inner">
+
+        <div class="about-copy reveal">
+
+            <div class="section-kicker">02 / Our Approach</div>
+
+            <h2>
+                Less complexity.<br>
+                <span>More possibilities.</span>
+            </h2>
+
+            <p>
+                AI Recruit brings candidates and hiring teams together
+                through a structured recruitment experience. Every
+                stage is organized to make the hiring journey easier
+                to follow and manage.
+            </p>
+
+            <a href="register.html" class="about-link">
+                Discover the platform <span>↗</span>
+            </a>
+
+        </div>
+
+        <div class="process-list">
+
+            <div class="process-item reveal">
+                <span class="process-number">01</span>
+                <div>
+                    <strong>Discover opportunities</strong>
+                    <small>Explore jobs and connect with relevant roles.</small>
+                </div>
+            </div>
+
+            <div class="process-item reveal">
+                <span class="process-number">02</span>
+                <div>
+                    <strong>Apply and get screened</strong>
+                    <small>Submit your application and resume for review.</small>
+                </div>
+            </div>
+
+            <div class="process-item reveal">
+                <span class="process-number">03</span>
+                <div>
+                    <strong>Attend interviews</strong>
+                    <small>Follow interview schedules and hiring updates.</small>
+                </div>
+            </div>
+
+            <div class="process-item reveal">
+                <span class="process-number">04</span>
+                <div>
+                    <strong>Move towards success</strong>
+                    <small>Receive your selection and recruitment updates.</small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta-section">
+
+    <div class="cta-panel reveal">
+
+        <div class="section-kicker">03 / Your Next Chapter</div>
+
+        <h2>Great opportunities<br>start with one step.</h2>
+
+        <p>
+            Whether you are looking for your next career opportunity
+            or searching for exceptional talent, your journey starts here.
+        </p>
+
+        <a href="register.html" class="primary-btn">
+            Create Your Account <span>↗</span>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-inner">
+
+        <div class="footer-about">
+
+            <a href="index.html" class="logo">
+                AI<span>Recruit.</span>
+            </a>
+
+            <p>
+                A smarter recruitment management platform designed
+                to simplify hiring and connect talented people with
+                meaningful opportunities.
+            </p>
+
+        </div>
+
+        <div class="footer-column">
+            <h3>EXPLORE</h3>
+            <a href="index.html">Home</a>
+            <a href="#features">Platform</a>
+            <a href="#about">Our Process</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>YOUR ACCOUNT</h3>
+            <a href="login.html">Sign In</a>
+            <a href="register.html">Create Account</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>PORTALS</h3>
+            <a href="login.html">HR Portal</a>
+            <a href="login.html">Candidate Portal</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 AI Recruit. All Rights Reserved.</span>
+        <span>Designed for smarter recruitment. ✳</span>
+    </div>
+
+</footer>
+
+<script>
+
+// MOBILE NAVIGATION
+
+function toggleMenu() {
+    document.getElementById("mainNav").classList.toggle("open");
+}
+
+// CLOSE MOBILE MENU AFTER CLICK
+
+document.querySelectorAll("#mainNav a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        document.getElementById("mainNav").classList.remove("open");
+    });
+});
+
+// SCROLL REVEAL ANIMATION
+
+const observer = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(function(element) {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
